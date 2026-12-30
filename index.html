@@ -2,21 +2,22 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FalaPro AI - Simulador de Conversação em Inglês</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>FalaPro AI — Tutor de Inglês</title>
   <style>
     :root {
-      --primary: #112f4b;
-      --primary-light: #1e4b75;
-      --accent: #f9bd11;
-      --accent-dark: #d9a006;
-      --bg: #f4f7fa;
-      --card: #ffffff;
-      --text: #1e293b;
-      --muted: #64748b;
-      --success: #16a34a;
-      --warning: #ea580c;
+      --bg: #f4f6fb;
+      --surface: #ffffff;
+      --primary: #4f46e5;
+      --primary-dark: #3730a3;
+      --primary-light: #eef2ff;
+      --accent: #10b981;
+      --danger: #ef4444;
+      --text-main: #0f172a;
+      --text-sub: #64748b;
       --border: #e2e8f0;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+      --radius: 20px;
     }
 
     * {
@@ -24,27 +25,38 @@
       margin: 0;
       padding: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-tap-highlight-color: transparent;
     }
 
     body {
       background-color: var(--bg);
-      color: var(--text);
-      min-height: 100vh;
+      color: var(--text-main);
+      display: flex;
+      justify-content: center;
+      min-height: 100dvh;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 480px;
+      background: var(--bg);
+      min-height: 100dvh;
       display: flex;
       flex-direction: column;
+      position: relative;
+      overflow-x: hidden;
     }
 
     header {
-      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
-      color: #fff;
+      background: var(--surface);
       padding: 16px 20px;
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
       position: sticky;
       top: 0;
-      z-index: 100;
+      z-index: 20;
     }
 
     .brand {
@@ -53,52 +65,96 @@
       gap: 10px;
     }
 
-    .brand-badge {
-      background: var(--accent);
-      color: var(--primary);
-      font-weight: 800;
-      padding: 6px 10px;
-      border-radius: 8px;
-      font-size: 16px;
-    }
-
-    .brand h1 {
-      font-size: 18px;
-      font-weight: 700;
-    }
-
-    .brand p {
-      font-size: 11px;
-      opacity: 0.85;
-    }
-
-    .header-actions {
+    .avatar-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #4f46e5, #7c3aed);
+      color: white;
       display: flex;
-      gap: 8px;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 17px;
+      box-shadow: 0 4px 10px rgba(79, 70, 229, 0.3);
     }
 
-    .btn-icon {
-      background: rgba(255,255,255,0.15);
-      border: 1px solid rgba(255,255,255,0.25);
-      color: #fff;
-      padding: 8px 12px;
-      border-radius: 8px;
-      cursor: pointer;
-      font-size: 13px;
+    .brand-text h1 {
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .brand-text span {
+      font-size: 12px;
+      color: var(--accent);
       font-weight: 600;
-      transition: 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 5px;
     }
 
-    .btn-icon:hover {
-      background: rgba(255,255,255,0.25);
+    .brand-text span::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: inline-block;
     }
 
-    main {
-      max-width: 820px;
-      width: 100%;
-      margin: 0 auto;
-      padding: 20px 16px 80px;
+    .icon-btn {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      cursor: pointer;
+      color: var(--text-main);
+    }
+
+    .icon-btn:active {
+      transform: scale(0.94);
+    }
+
+    .view {
+      display: none;
       flex: 1;
+      flex-direction: column;
+    }
+
+    .view.active {
+      display: flex;
+    }
+
+    .home-content {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .hero-banner {
+      background: linear-gradient(135deg, #4f46e5 0%, #6366f1 100%);
+      border-radius: var(--radius);
+      padding: 22px;
+      color: white;
+      box-shadow: 0 10px 25px rgba(79, 70, 229, 0.25);
+    }
+
+    .hero-banner h2 {
+      font-size: 20px;
+      margin-bottom: 6px;
+    }
+
+    .hero-banner p {
+      font-size: 13.5px;
+      opacity: 0.92;
+      line-height: 1.45;
     }
 
     .tabs {
@@ -106,336 +162,369 @@
       grid-template-columns: 1fr 1fr;
       background: #e2e8f0;
       padding: 4px;
-      border-radius: 12px;
-      margin-bottom: 20px;
+      border-radius: 14px;
     }
 
     .tab-btn {
-      padding: 12px;
       border: none;
       background: transparent;
-      border-radius: 9px;
+      padding: 11px 10px;
+      border-radius: 11px;
       font-size: 14px;
-      font-weight: 700;
-      color: var(--muted);
+      font-weight: 600;
+      color: var(--text-sub);
       cursor: pointer;
-      transition: 0.2s;
+      transition: all 0.2s;
     }
 
     .tab-btn.active {
-      background: #fff;
+      background: var(--surface);
       color: var(--primary);
-      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
     }
 
-    .section-title {
-      font-size: 16px;
-      font-weight: 700;
-      color: var(--primary);
-      margin-bottom: 12px;
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-      gap: 14px;
-    }
-
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 18px;
-      cursor: pointer;
-      transition: all 0.2s;
-      box-shadow: 0 2px 5px rgba(0,0,0,0.03);
+    .scenario-list {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 12px;
+      padding-bottom: 24px;
     }
 
-    .card:hover {
-      transform: translateY(-2px);
-      border-color: var(--primary);
-      box-shadow: 0 6px 15px rgba(17,47,75,0.1);
-    }
-
-    .card-emoji {
-      font-size: 32px;
-    }
-
-    .card-title {
-      font-size: 16px;
-      font-weight: 700;
-      color: var(--primary);
-    }
-
-    .card-sub {
-      font-size: 13px;
-      color: var(--muted);
-      line-height: 1.4;
-    }
-
-    .back-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 16px;
-      gap: 10px;
-    }
-
-    .btn-back {
-      background: #fff;
-      border: 1px solid var(--border);
-      color: var(--primary);
-      padding: 8px 14px;
-      border-radius: 8px;
-      font-weight: 700;
-      font-size: 13px;
-      cursor: pointer;
-    }
-
-    .scenario-item {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 12px;
+    .scenario-card {
+      background: var(--surface);
+      border-radius: 18px;
       padding: 16px;
-      margin-bottom: 12px;
-      cursor: pointer;
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      transition: 0.2s;
+      gap: 14px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      text-align: left;
+      width: 100%;
     }
 
-    .scenario-item:hover {
+    .scenario-card:active {
+      transform: scale(0.98);
       border-color: var(--primary);
-      background: #f8fafc;
+    }
+
+    .scenario-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: var(--primary-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      flex-shrink: 0;
+    }
+
+    .scenario-info {
+      flex: 1;
     }
 
     .scenario-info h3 {
-      font-size: 15px;
-      color: var(--primary);
-      margin-bottom: 4px;
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 3px;
     }
 
     .scenario-info p {
-      font-size: 13px;
-      color: var(--muted);
+      font-size: 12.5px;
+      color: var(--text-sub);
+      line-height: 1.35;
     }
 
-    .badge-go {
-      background: var(--accent);
-      color: var(--primary);
-      font-weight: 700;
-      font-size: 12px;
-      padding: 6px 12px;
-      border-radius: 20px;
-      white-space: nowrap;
+    .chevron {
+      color: #94a3b8;
+      font-size: 20px;
+      font-weight: bold;
     }
 
-    .chat-header-box {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px 16px;
-      margin-bottom: 14px;
+    .sub-header {
+      padding: 16px 20px 8px;
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
+      gap: 12px;
     }
 
-    .chat-box {
-      background: #fff;
+    .back-pill {
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      padding: 8px 14px;
+      border-radius: 99px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text-main);
+    }
+
+    .chat-top-bar {
+      background: var(--surface);
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .chat-title-group {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .chat-title-group h3 {
+      font-size: 14.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .chat-title-group span {
+      font-size: 11.5px;
+      color: var(--text-sub);
+    }
+
+    .chat-messages {
+      flex: 1;
       padding: 16px;
-      min-height: 320px;
-      max-height: 440px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
       gap: 14px;
-      margin-bottom: 14px;
     }
 
     .msg {
       max-width: 85%;
-      padding: 12px 15px;
-      border-radius: 14px;
-      font-size: 14px;
+      padding: 14px 16px;
+      border-radius: 20px;
+      font-size: 15px;
       line-height: 1.45;
       position: relative;
+      animation: fadeIn 0.25s ease;
     }
 
-    .msg-ai {
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .msg.ai {
+      background: var(--surface);
+      color: var(--text-main);
       align-self: flex-start;
-      background: #f1f5f9;
-      color: var(--text);
-      border-bottom-left-radius: 4px;
+      border-bottom-left-radius: 6px;
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
     }
 
-    .msg-user {
-      align-self: flex-end;
+    .msg.user {
       background: var(--primary);
-      color: #fff;
-      border-bottom-right-radius: 4px;
+      color: white;
+      align-self: flex-end;
+      border-bottom-right-radius: 6px;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.2);
     }
 
-    .msg-role {
-      font-size: 11px;
-      font-weight: 700;
-      opacity: 0.75;
-      margin-bottom: 4px;
-      display: block;
-    }
-
-    .msg-pt {
-      margin-top: 6px;
-      padding-top: 6px;
-      border-top: 1px dashed rgba(0,0,0,0.15);
-      font-size: 12.5px;
-      color: #475569;
-      display: none;
-    }
-
-    .msg-pt.visible {
-      display: block;
-    }
-
-    .audio-controls {
+    .msg-actions {
       display: flex;
-      gap: 6px;
-      margin-top: 8px;
-      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px solid #f1f5f9;
     }
 
     .mini-btn {
-      background: #fff;
-      border: 1px solid #cbd5e1;
+      background: var(--bg);
+      border: none;
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
       color: var(--primary);
-      padding: 4px 9px;
-      border-radius: 6px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .pt-translation {
+      margin-top: 8px;
+      font-size: 13px;
+      color: var(--text-sub);
+      background: #f8fafc;
+      padding: 8px 10px;
+      border-radius: 10px;
+      display: none;
+    }
+
+    .pt-translation.show {
+      display: block;
+    }
+
+    .feedback-badge {
+      margin-top: 8px;
+      background: rgba(255, 255, 255, 0.18);
+      padding: 8px 10px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      line-height: 1.4;
+    }
+
+    .hints-box {
+      background: #fffbeb;
+      border-top: 1px solid #fde68a;
+      padding: 12px 16px;
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .hints-box.show {
+      display: flex;
+    }
+
+    .hint-chip {
+      background: white;
+      border: 1px solid #fcd34d;
+      padding: 10px 12px;
+      border-radius: 12px;
+      text-align: left;
+      cursor: pointer;
+      font-size: 13.5px;
+    }
+
+    .hint-chip strong {
+      display: block;
+      color: var(--text-main);
+    }
+
+    .hint-chip span {
+      font-size: 12px;
+      color: var(--text-sub);
+    }
+
+    .voice-dock {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 14px 16px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .status-pill {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-sub);
+      background: var(--bg);
+      padding: 5px 14px;
+      border-radius: 99px;
+    }
+
+    .status-pill.listening {
+      background: #fee2e2;
+      color: var(--danger);
+    }
+
+    .dock-controls {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+    }
+
+    .side-action {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      background: none;
+      border: none;
+      color: var(--text-sub);
       font-size: 11.5px;
       font-weight: 600;
       cursor: pointer;
+      width: 68px;
     }
 
-    .mini-btn:hover {
-      background: #e2e8f0;
-    }
-
-    .tutor-card {
-      background: #fffbeb;
-      border: 1px solid #fde68a;
-      border-left: 4px solid var(--accent-dark);
-      border-radius: 10px;
-      padding: 12px 14px;
-      font-size: 13px;
-      margin-top: 6px;
-      color: #78350f;
-    }
-
-    .tutor-card strong {
-      color: #92400e;
-    }
-
-    .suggestions-box {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .suggestion-chip {
-      background: #eff6ff;
-      border: 1px solid #bfdbfe;
-      color: #1e3a8a;
-      padding: 10px 12px;
-      border-radius: 10px;
-      font-size: 13px;
-      cursor: pointer;
-      text-align: left;
-      transition: 0.15s;
-    }
-
-    .suggestion-chip:hover {
-      background: #dbeafe;
-    }
-
-    .input-bar {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-      background: #fff;
-      padding: 10px;
-      border-radius: 14px;
-      border: 1px solid var(--border);
-      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
-    }
-
-    .input-bar input {
-      flex: 1;
-      border: none;
-      outline: none;
-      font-size: 14px;
-      padding: 6px;
-    }
-
-    .btn-mic {
-      background: #ef4444;
-      color: #fff;
-      border: none;
+    .side-action .circle {
       width: 44px;
       height: 44px;
       border-radius: 50%;
-      font-size: 18px;
-      cursor: pointer;
+      background: var(--bg);
+      border: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: center;
-      flex-shrink: 0;
-      transition: 0.2s;
+      font-size: 18px;
+      color: var(--text-main);
     }
 
-    .btn-mic.listening {
-      animation: pulse 1.2s infinite;
-      background: #b91c1c;
+    .mic-main {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #4f46e5, #6366f1);
+      border: none;
+      color: white;
+      font-size: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(79, 70, 229, 0.35);
+    }
+
+    .mic-main:active {
+      transform: scale(0.93);
+    }
+
+    .mic-main.recording {
+      background: var(--danger);
+      animation: pulse 1.3s infinite;
     }
 
     @keyframes pulse {
-      0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.6); }
-      70% { box-shadow: 0 0 0 12px rgba(239, 68, 68, 0); }
+      0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.55); }
+      70% { box-shadow: 0 0 0 18px rgba(239, 68, 68, 0); }
       100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
     }
 
-    .btn-send {
-      background: var(--primary);
-      color: #fff;
-      border: none;
-      padding: 10px 16px;
-      border-radius: 10px;
-      font-weight: 700;
-      font-size: 13px;
-      cursor: pointer;
-    }
-
-    .helper-actions {
-      display: flex;
+    .text-input-row {
+      display: none;
+      width: 100%;
       gap: 8px;
-      margin-bottom: 10px;
-      flex-wrap: wrap;
     }
 
-    .btn-help {
-      background: #fef3c7;
-      border: 1px solid #f59e0b;
-      color: #92400e;
-      padding: 8px 12px;
-      border-radius: 8px;
-      font-size: 12.5px;
+    .text-input-row.show {
+      display: flex;
+    }
+
+    .text-input-row input {
+      flex: 1;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      font-size: 14px;
+      outline: none;
+    }
+
+    .text-input-row button {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 0 18px;
+      border-radius: 14px;
       font-weight: 700;
       cursor: pointer;
     }
@@ -443,905 +532,812 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.6);
+      background: rgba(15, 23, 42, 0.5);
       display: none;
-      align-items: center;
+      align-items: flex-end;
       justify-content: center;
-      padding: 16px;
-      z-index: 200;
+      z-index: 50;
     }
 
     .modal-backdrop.open {
       display: flex;
     }
 
-    .modal {
-      background: #fff;
-      border-radius: 16px;
+    .modal-sheet {
+      background: var(--surface);
+      width: 100%;
       max-width: 480px;
-      width: 100%;
-      padding: 22px;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-    }
-
-    .modal h2 {
-      font-size: 18px;
-      color: var(--primary);
-      margin-bottom: 8px;
-    }
-
-    .modal p {
-      font-size: 13px;
-      color: var(--muted);
-      line-height: 1.5;
-      margin-bottom: 14px;
-    }
-
-    .modal label {
-      display: block;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--primary);
-      margin-bottom: 6px;
-    }
-
-    .modal input {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font-size: 13px;
-      margin-bottom: 14px;
-    }
-
-    .modal-actions {
+      border-top-left-radius: 24px;
+      border-top-right-radius: 24px;
+      padding: 24px 20px 32px;
       display: flex;
-      justify-content: flex-end;
-      gap: 8px;
+      flex-direction: column;
+      gap: 14px;
     }
 
-    .hidden {
-      display: none !important;
+    .modal-sheet h2 {
+      font-size: 18px;
     }
 
-    .status-pill {
-      font-size: 11.5px;
-      padding: 4px 10px;
-      border-radius: 20px;
+    .modal-sheet p {
+      font-size: 13.5px;
+      color: var(--text-sub);
+      line-height: 1.45;
+    }
+
+    .modal-sheet input {
+      width: 100%;
+      padding: 13px 14px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-size: 14px;
+    }
+
+    .modal-btns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .btn-secondary {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 13px;
+      border-radius: 12px;
       font-weight: 600;
-      background: #e2e8f0;
-      color: var(--primary);
+      cursor: pointer;
     }
 
-    .status-pill.ai-active {
-      background: #dcfce7;
-      color: #166534;
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 13px;
+      border-radius: 12px;
+      font-weight: 600;
+      cursor: pointer;
     }
   </style>
 </head>
 <body>
-
-<header>
-  <div class="brand">
-    <div class="brand-badge">EN/PT</div>
-    <div>
-      <h1>FalaPro AI</h1>
-      <p>Simulador de Inglês para Trabalho e Dia a Dia</p>
-    </div>
-  </div>
-  <div class="header-actions">
-    <button class="btn-icon" onclick="openSettings()">⚙️ Configurar IA</button>
-  </div>
-</header>
-
-<main>
-  <div id="view-home">
-    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; flex-wrap:wrap; gap:8px;">
-      <span style="font-size:14px; color:var(--muted);">Escolha sua profissão ou local para praticar:</span>
-      <span id="ai-mode-badge" class="status-pill">Modo Guiado + Correção Inteligente</span>
-    </div>
-
-    <div class="tabs">
-      <button class="tab-btn active" id="tab-professions" onclick="switchTab('professions')">💼 Profissões (Trabalho)</button>
-      <button class="tab-btn" id="tab-places" onclick="switchTab('places')">📍 Locais do Dia a Dia</button>
-    </div>
-
-    <div id="grid-container" class="grid"></div>
-  </div>
-
-  <div id="view-scenarios" class="hidden">
-    <div class="back-bar">
-      <button class="btn-back" onclick="goHome()">← Voltar ao Menu</button>
-      <span id="selected-category-title" style="font-weight:700; color:var(--primary); font-size:15px;"></span>
-    </div>
-    <p class="section-title">Escolha com quem ou qual situação você quer conversar:</p>
-    <div id="scenarios-list"></div>
-  </div>
-
-  <div id="view-chat" class="hidden">
-    <div class="back-bar">
-      <button class="btn-back" onclick="backToScenarios()">← Trocar Situação</button>
-      <button class="mini-btn" onclick="restartScenario()">🔄 Reiniciar Conversa</button>
-    </div>
-
-    <div class="chat-header-box">
-      <div>
-        <div id="chat-title" style="font-weight:700; color:var(--primary); font-size:15px;"></div>
-        <div id="chat-subtitle" style="font-size:12px; color:var(--muted);"></div>
-      </div>
-      <span id="speech-status" style="font-size:12px; font-weight:600; color:var(--primary);">🎙️ Pronto para falar</span>
-    </div>
-
-    <div id="chat-box" class="chat-box"></div>
-
-    <div class="helper-actions">
-      <button class="btn-help" onclick="showHelpSuggestions()">💡 Preciso de ajuda (Ver opções de resposta)</button>
-    </div>
-
-    <div id="suggestions-box" class="suggestions-box hidden"></div>
-
-    <div class="input-bar">
-      <button id="btn-mic" class="btn-mic" title="Falar em Inglês" onclick="toggleMic()">🎙️</button>
-      <input type="text" id="user-input" placeholder="Clique no microfone para falar ou digite em inglês..." onkeypress="if(event.key==='Enter') sendUserMessage()" />
-      <button class="btn-send" onclick="sendUserMessage()">Enviar</button>
-    </div>
-  </div>
-</main>
-
-<div id="settings-modal" class="modal-backdrop">
-  <div class="modal">
-    <h2>⚙️ Ativar Tutor de IA Livre (Opcional)</h2>
-    <p>
-      O aplicativo já funciona gratuitamente com diálogos prontos, reconhecimento de voz e correção automática.<br><br>
-      Se quiser que a <strong>Inteligência Artificial converse livremente sobre qualquer assunto</strong> e corrija qualquer frase sua como um professor particular, cole abaixo uma chave gratuita do <strong>Google Gemini (AI Studio)</strong>:
-    </p>
-    <label for="gemini-key-input">Chave API do Google Gemini (fica salva só no seu celular):</label>
-    <input type="password" id="gemini-key-input" placeholder="Cole sua chave AIzaSy... aqui" />
-    <div class="modal-actions">
-      <button class="btn-back" onclick="closeSettings()">Fechar</button>
-      <button class="btn-send" onclick="saveSettings()">Salvar Chave</button>
-    </div>
-  </div>
-</div>
-
-<script>
-  const APP_DATA = {
-    professions: [
-      {
-        id: "cleaning",
-        emoji: "🧹",
-        title: "Limpeza Residencial",
-        sub: "Conversas com donos da casa, rotina pessoal, pets, produtos e finalização.",
-        scenarios: [
-          {
-            id: "clean_arrival",
-            title: "1. Chegada e Alinhamento do Trabalho",
-            desc: "Cumprimentar a dona da casa, perguntar prioridades e checar sobre pets.",
-            roleName: "Dona da Casa (Sarah)",
-            systemPrompt: "You are Sarah, a friendly American homeowner. A house cleaner just arrived at your house. Greet them warmly, ask if they want water, and mention any priority areas like the kitchen and master bathroom, and mention your friendly dog.",
-            steps: [
-              {
-                aiEn: "Good morning! Come on in. How are you doing today?",
-                aiPt: "Bom dia! Pode entrar. Como você está hoje?",
-                suggestions: [
-                  { en: "Good morning! I'm doing great, thank you. How about you?", pt: "Bom dia! Estou ótimo(a), obrigado(a). E você?" },
-                  { en: "Hi Sarah! Everything is good. Is there any special area you want me to focus on today?", pt: "Oi Sarah! Tudo bem. Tem alguma área especial que você quer que eu foque hoje?" }
-                ],
-                nextAiEn: "I'm doing well, thanks! Today, could you please pay extra attention to the kitchen and the master bathroom? Also, my dog Bella is in the backyard.",
-                nextAiPt: "Estou bem, obrigada! Hoje, você poderia dar uma atenção extra na cozinha e no banheiro principal? Além disso, minha cachorra Bella está no quintal."
-              },
-              {
-                aiEn: "I'm doing well, thanks! Today, could you please pay extra attention to the kitchen and the master bathroom? Also, my dog Bella is in the backyard.",
-                aiPt: "Estou bem, obrigada! Hoje, você poderia dar uma atenção extra na cozinha e no banheiro principal? Além disso, minha cachorra Bella está no quintal.",
-                suggestions: [
-                  { en: "Sure, no problem! I will start with the kitchen and the master bathroom.", pt: "Claro, sem problema! Vou começar pela cozinha e pelo banheiro principal." },
-                  { en: "Got it! Should I leave the back door closed so Bella stays outside?", pt: "Entendi! Devo deixar a porta dos fundos fechada para a Bella ficar lá fora?" }
-                ],
-                nextAiEn: "Yes, please keep the back door closed while you mop the floors. Let me know if you need anything!",
-                nextAiPt: "Sim, por favor mantenha a porta dos fundos fechada enquanto passa pano no chão. Me avise se precisar de algo!"
-              }
-            ]
-          },
-          {
-            id: "clean_smalltalk",
-            title: "2. Conversa Casual (Sua Vida e Rotina)",
-            desc: "Quando a cliente pergunta sobre seu fim de semana, família ou rotina.",
-            roleName: "Dona da Casa (Emily)",
-            systemPrompt: "You are Emily, a warm American homeowner chatting casually with your house cleaner during a break. Ask about their weekend, family, or how busy work has been lately. Keep it friendly and natural.",
-            steps: [
-              {
-                aiEn: "Hey! Before you start, how was your weekend? Did you get some rest?",
-                aiPt: "Ei! Antes de você começar, como foi seu fim de semana? Você conseguiu descansar um pouco?",
-                suggestions: [
-                  { en: "It was very nice! I spent time with my family and rested a lot.", pt: "Foi muito bom! Passei tempo com minha família e descansei bastante." },
-                  { en: "It was great, thank you for asking! How was yours?", pt: "Foi ótimo, obrigado(a) por perguntar! Como foi o seu?" }
-                ],
-                nextAiEn: "That sounds wonderful! We just stayed home and had a barbecue. Have you been very busy with houses this week?",
-                nextAiPt: "Parece maravilhoso! Nós só ficamos em casa e fizemos um churrasco. Você tem estado muito ocupado(a) com casas esta semana?"
-              },
-              {
-                aiEn: "That sounds wonderful! We just stayed home and had a barbecue. Have you been very busy with houses this week?",
-                aiPt: "Parece maravilhoso! Nós só ficamos em casa e fizemos um churrasco. Você tem estado muito ocupado(a) com casas esta semana?",
-                suggestions: [
-                  { en: "Yes, this week is pretty busy, thank God! I have two houses today.", pt: "Sim, essa semana está bem corrida, graças a Deus! Tenho duas casas hoje." },
-                  { en: "A little bit busy, yes, but I really enjoy my work and my clients.", pt: "Um pouco corrida, sim, mas eu gosto muito do meu trabalho e dos meus clientes." }
-                ],
-                nextAiEn: "We are so grateful for your hard work! Everything always looks amazing when you leave.",
-                nextAiPt: "Somos muito gratos pelo seu trabalho duro! Tudo sempre fica incrível quando você sai."
-              }
-            ]
-          },
-          {
-            id: "clean_products",
-            title: "3. Produtos, Imprevistos e Finalização",
-            desc: "Avisar sobre produto acabando, superfície delicada ou entrega da casa.",
-            roleName: "Dona da Casa (Sarah)",
-            systemPrompt: "You are Sarah, the homeowner. The cleaner is finishing up or asking about a cleaning product/delicate countertop. Respond naturally.",
-            steps: [
-              {
-                aiEn: "Hi! How is everything going? Are you almost finished?",
-                aiPt: "Oi! Como estão indo as coisas? Você já está quase terminando?",
-                suggestions: [
-                  { en: "Yes, I'm almost done! Just finishing the living room floor now.", pt: "Sim, estou quase terminando! Só finalizando o piso da sala agora." },
-                  { en: "Almost finished! Just wanted to let you know that the glass cleaner is running low.", pt: "Quase terminando! Só queria avisar que o limpa-vidros está acabando." }
-                ],
-                nextAiEn: "Oh, thank you so much for letting me know! I will buy more today. Do you want me to send the payment via Zelle now?",
-                nextAiPt: "Ah, muito obrigada por me avisar! Vou comprar mais hoje. Você quer que eu envie o pagamento pelo Zelle agora?"
-              },
-              {
-                aiEn: "Oh, thank you so much for letting me know! I will buy more today. Do you want me to send the payment via Zelle now?",
-                aiPt: "Ah, muito obrigada por me avisar! Vou comprar mais hoje. Você quer que eu envie o pagamento pelo Zelle agora?",
-                suggestions: [
-                  { en: "Yes, Zelle works great for me! Thank you very much. See you next week!", pt: "Sim, Zelle funciona ótimo para mim! Muito obrigado(a). Até semana que vem!" },
-                  { en: "Yes please! Everything is clean and ready. Have a wonderful rest of your day!", pt: "Sim, por favor! Tudo está limpo e pronto. Tenha um ótimo resto de dia!" }
-                ],
-                nextAiEn: "Sent! Thank you again, drive safe and see you next time!",
-                nextAiPt: "Enviado! Obrigada novamente, dirija com segurança e até a próxima!"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        id: "construction",
-        emoji: "🔨",
-        title: "Construção e Reformas",
-        sub: "Falar com a dona da casa, dono da empresa (contractor) e loja de material.",
-        scenarios: [
-          {
-            id: "const_homeowner",
-            title: "1. Com a Dona da Casa (Cliente da Obra)",
-            desc: "Explicar o serviço do dia, pedir para desligar água/luz e avisar sobre barulho.",
-            roleName: "Dona da Casa (Mrs. Taylor)",
-            systemPrompt: "You are Mrs. Taylor, a homeowner having renovation work done. The worker is explaining today's work, noise, or asking to turn off water/power briefly. Be polite and ask practical questions.",
-            steps: [
-              {
-                aiEn: "Good morning! What are you guys working on today?",
-                aiPt: "Bom dia! No que vocês vão trabalhar hoje?",
-                suggestions: [
-                  { en: "Good morning! Today we are going to install the new cabinets and drywall.", pt: "Bom dia! Hoje nós vamos instalar os armários novos e o drywall." },
-                  { en: "Hi! Today we need to work on the plumbing, so it might be a little noisy.", pt: "Oi! Hoje precisamos mexer na encanação, então pode fazer um pouco de barulho." }
-                ],
-                nextAiEn: "Okay, good to know! Do you need me to move my car from the driveway or turn off the water?",
-                nextAiPt: "Ok, bom saber! Vocês precisam que eu tire meu carro da garagem ou desligue a água?"
-              },
-              {
-                aiEn: "Okay, good to know! Do you need me to move my car from the driveway or turn off the water?",
-                aiPt: "Ok, bom saber! Vocês precisam que eu tire meu carro da garagem ou desligue a água?",
-                suggestions: [
-                  { en: "Yes, please move your car so we can unload the materials easily.", pt: "Sim, por favor tire seu carro para podermos descarregar os materiais facilmente." },
-                  { en: "We will need to turn off the water for about thirty minutes around noon.", pt: "Vamos precisar desligar a água por uns trinta minutos perto do meio-dia." }
-                ],
-                nextAiEn: "No problem at all! I'll move my car right now. What time do you think you'll wrap up today?",
-                nextAiPt: "Sem problema nenhum! Vou tirar meu carro agora mesmo. Que horas vocês acham que terminam hoje?"
-              }
-            ]
-          },
-          {
-            id: "const_contractor",
-            title: "2. Com o Dono da Empresa (Contractor / Chefe)",
-            desc: "Receber ordens, confirmar prazos, relatar problemas na obra e pedir material.",
-            roleName: "Chefe / Contractor (Mike)",
-            systemPrompt: "You are Mike, a general contractor checking in with your crew member on a job site. Ask about progress, measurements, or if extra materials are needed.",
-            steps: [
-              {
-                aiEn: "Hey man, how is the job looking over there? Are we on schedule?",
-                aiPt: "E aí cara, como está o serviço aí? Estamos dentro do prazo?",
-                suggestions: [
-                  { en: "Hey Mike! Yes, everything is going smooth. We will finish this part today.", pt: "Ei Mike! Sim, tudo indo tranquilo. Vamos terminar essa parte hoje." },
-                  { en: "Hi Mike! We found a small water leak behind the wall, so I'm fixing it now.", pt: "Oi Mike! Achamos um pequeno vazamento atrás da parede, então estou consertando agora." }
-                ],
-                nextAiEn: "Good catch! Do you have enough materials to finish, or do you need to run to Home Depot?",
-                nextAiPt: "Boa! Vocês têm material suficiente para terminar, ou precisam dar um pulo na Home Depot?"
-              },
-              {
-                aiEn: "Good catch! Do you have enough materials to finish, or do you need to run to Home Depot?",
-                aiPt: "Boa! Vocês têm material suficiente para terminar, ou precisam dar um pulo na Home Depot?",
-                suggestions: [
-                  { en: "I need to pick up two more boxes of screws and some silicone.", pt: "Preciso pegar mais duas caixas de parafusos e um pouco de silicone." },
-                  { en: "We have enough for today, I'll send you photos when we finish.", pt: "Temos o suficiente para hoje, te mando fotos quando terminarmos." }
-                ],
-                nextAiEn: "Sounds good! Use the company card and keep the receipt. Call me if anything comes up.",
-                nextAiPt: "Beleza! Use o cartão da empresa e guarde o recibo. Me liga se surgir qualquer coisa."
-              }
-            ]
-          },
-          {
-            id: "const_store",
-            title: "3. Na Loja de Material (Home Depot / Lowe's)",
-            desc: "Procurar itens nos corredores, pedir corte de madeira e retirar pedido.",
-            roleName: "Atendente da Loja (David)",
-            systemPrompt: "You are David, a helpful employee at Home Depot. Help the customer find construction supplies, lumber cuts, or order pickup.",
-            steps: [
-              {
-                aiEn: "Hi there! Welcome to Home Depot. Can I help you find something today?",
-                aiPt: "Olá! Bem-vindo à Home Depot. Posso ajudar você a encontrar algo hoje?",
-                suggestions: [
-                  { en: "Hi! Yes, which aisle can I find drywall anchors and wood screws?", pt: "Oi! Sim, em qual corredor eu encontro buchas de drywall e parafusos de madeira?" },
-                  { en: "Hello! I'm here to pick up an online order under my company name.", pt: "Olá! Vim retirar um pedido online no nome da minha empresa." }
-                ],
-                nextAiEn: "Sure! Hardware and screws are in aisle 14, halfway down on the left. Do you need anything cut in the lumber department?",
-                nextAiPt: "Claro! Ferragens e parafusos ficam no corredor 14, na metade à esquerda. Você precisa cortar algo no setor de madeiras?"
-              },
-              {
-                aiEn: "Sure! Hardware and screws are in aisle 14, halfway down on the left. Do you need anything cut in the lumber department?",
-                aiPt: "Claro! Ferragens e parafusos ficam no corredor 14, na metade à esquerda. Você precisa cortar algo no setor de madeiras?",
-                suggestions: [
-                  { en: "Yes, actually I need two sheets of plywood cut in half, please.", pt: "Sim, na verdade preciso de duas chapas de compensado cortadas ao meio, por favor." },
-                  { en: "No, that's all I need for today. Thank you for your help!", pt: "Não, é só isso que preciso por hoje. Obrigado pela sua ajuda!" }
-                ],
-                nextAiEn: "No problem! Head over to the back of aisle 21 and the saw operator will help you right away.",
-                nextAiPt: "Sem problema! Vá até o fundo do corredor 21 e o operador da serra vai te ajudar na hora."
-              }
-            ]
-          }
-        ]
-      },
-      {
-        id: "landscaping",
-        emoji: "🌿",
-        title: "Jardinagem e Paisagismo",
-        sub: "Corte de grama, poda, mulch, sistema de irrigação e orçamento.",
-        scenarios: [
-          {
-            id: "land_service",
-            title: "Combinar Corte de Grama e Poda",
-            desc: "Alinhar o que será feito no quintal e avisar sobre portões.",
-            roleName: "Cliente (Mr. Brown)",
-            systemPrompt: "You are Mr. Brown, a homeowner talking to your landscaper about lawn mowing, bush trimming, and mulch.",
-            steps: [
-              {
-                aiEn: "Morning! Thanks for coming out today. The grass grew really fast this week.",
-                aiPt: "Bom dia! Obrigado por vir hoje. A grama cresceu muito rápido esta semana.",
-                suggestions: [
-                  { en: "Good morning! Yes, we will mow, edge, and blow all the leaves today.", pt: "Bom dia! Sim, vamos cortar a grama, fazer o acabamento e soprar todas as folhas hoje." },
-                  { en: "Hi! Would you like us to trim the bushes in the front yard as well?", pt: "Oi! Você gostaria que podássemos os arbustos da frente também?" }
-                ],
-                nextAiEn: "Yes, please trim the bushes by the porch! Just watch out for the sprinkler heads near the sidewalk.",
-                nextAiPt: "Sim, por favor pode os arbustos perto da varanda! Só tome cuidado com os bicos de irrigação perto da calçada."
-              }
-            ]
-          }
-        ]
-      },
-      {
-        id: "painting",
-        emoji: "🎨",
-        title: "Pintura Residencial",
-        sub: "Escolha de cores, proteção de móveis, tempo de secagem e entrega.",
-        scenarios: [
-          {
-            id: "paint_colors",
-            title: "Confirmar Tintas e Proteção dos Móveis",
-            desc: "Conversar com o cliente antes de começar a pintar.",
-            roleName: "Cliente (Laura)",
-            systemPrompt: "You are Laura, a homeowner having her living room painted. Confirm paint finish (eggshell/matte) and furniture covering.",
-            steps: [
-              {
-                aiEn: "Hi! I bought the paint cans you asked for. Do you need help moving the sofa?",
-                aiPt: "Oi! Comprei as latas de tinta que você pediu. Precisa de ajuda para mover o sofá?",
-                suggestions: [
-                  { en: "No need to worry, we will move it to the center and cover everything with plastic.", pt: "Não precisa se preocupar, vamos mover para o centro e cobrir tudo com plástico." },
-                  { en: "Thank you! Let me double check the paint color and finish before we open it.", pt: "Obrigado(a)! Deixe-me conferir a cor e o acabamento da tinta antes de abrirmos." }
-                ],
-                nextAiEn: "Great! It's eggshell finish for the walls and semi-gloss for the trim. How long will it take to dry?",
-                nextAiPt: "Ótimo! É acabamento casca de ovo para as paredes e semibrilho para os rodapés. Quanto tempo vai levar para secar?"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        id: "delivery",
-        emoji: "🚗",
-        title: "Motorista e Entregador",
-        sub: "Código de portão, confirmação de endereço e atendimento rápido.",
-        scenarios: [
-          {
-            id: "deliv_gate",
-            title: "Pedir Código do Portão / Entregar Pedido",
-            desc: "Falar com o cliente pelo interfone ou telefone na entrega.",
-            roleName: "Cliente (Kevin)",
-            systemPrompt: "You are Kevin, waiting for a package/food delivery at a gated apartment complex.",
-            steps: [
-              {
-                aiEn: "Hello? Hi, are you at the front gate?",
-                aiPt: "Alô? Oi, você está no portão da frente?",
-                suggestions: [
-                  { en: "Hi Kevin! Yes, I have your delivery. Could you please share the gate code?", pt: "Oi Kevin! Sim, estou com sua entrega. Você poderia me passar o código do portão?" },
-                  { en: "Hello! I'm outside building B. Would you like me to leave it at the front door?", pt: "Olá! Estou do lado de fora do prédio B. Quer que eu deixe na porta da frente?" }
-                ],
-                nextAiEn: "Sure! The gate code is pound 4520. Once you enter, turn left and my apartment is 104.",
-                nextAiPt: "Claro! O código do portão é jogo da velha 4520. Assim que entrar, vire à esquerda e meu apartamento é o 104."
-              }
-            ]
-          }
-        ]
-      }
-    ],
-    places: [
-      {
-        id: "supermarket",
-        emoji: "🛒",
-        title: "Supermercado e Lojas",
-        sub: "Achar produtos nos corredores, pagar no caixa e fazer trocas.",
-        scenarios: [
-          {
-            id: "market_checkout",
-            title: "No Caixa e Procurando Produtos",
-            desc: "Responder às perguntas comuns do caixa nos EUA.",
-            roleName: "Caixa do Supermercado",
-            systemPrompt: "You are a friendly supermarket cashier in the US. Ask if they found everything okay, if they have a rewards number, and if they need bags.",
-            steps: [
-              {
-                aiEn: "Hi! Did you find everything you were looking for today?",
-                aiPt: "Oi! Você encontrou tudo o que estava procurando hoje?",
-                suggestions: [
-                  { en: "Yes, I found everything, thank you! How are you doing?", pt: "Sim, encontrei tudo, obrigado(a)! Como você está?" },
-                  { en: "Almost everything! Do you know if you still have organic eggs in stock?", pt: "Quase tudo! Você sabe se ainda tem ovos orgânicos no estoque?" }
-                ],
-                nextAiEn: "I'm good, thanks! Do you have a phone number for our rewards program, and would you like paper or plastic bags?",
-                nextAiPt: "Estou bem, obrigado(a)! Você tem um número de telefone para nosso programa de pontos, e gostaria de sacolas de papel ou plástico?"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        id: "medical_school",
-        emoji: "🏥",
-        title: "Médico, Farmácia e Escola",
-        sub: "Marcar consulta, pedir remédio e conversar na escola.",
-        scenarios: [
-          {
-            id: "med_pharmacy",
-            title: "Na Farmácia / Clínica Médica",
-            desc: "Explicar sintomas simples ou retirar receita no balcão.",
-            roleName: "Farmacêutico(a)",
-            systemPrompt: "You are a pharmacist helping a customer pick up a prescription or find over-the-counter medicine for a headache/flu.",
-            steps: [
-              {
-                aiEn: "Hello! How can I help you today? Are you picking up a prescription?",
-                aiPt: "Olá! Como posso ajudar hoje? Você veio retirar uma receita médica?",
-                suggestions: [
-                  { en: "Hi! Yes, I'm picking up a prescription for my husband.", pt: "Oi! Sim, vim retirar uma receita para o meu marido." },
-                  { en: "Hello! I have a sore throat and a headache. What medicine do you recommend?", pt: "Olá! Estou com dor de garganta e dor de cabeça. Qual remédio você recomenda?" }
-                ],
-                nextAiEn: "Sure, I can help with that! Can you confirm the last name and date of birth, please?",
-                nextAiPt: "Claro, posso ajudar com isso! Você pode confirmar o sobrenome e a data de nascimento, por favor?"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        id: "restaurant",
-        emoji: "🍽️",
-        title: "Restaurante e Cafeteria",
-        sub: "Fazer pedidos, escolher acompanhamentos e pedir a conta.",
-        scenarios: [
-          {
-            id: "rest_order",
-            title: "Fazendo Pedido no Restaurante",
-            desc: "Escolher prato, ponto da carne, bebida e pedir a conta.",
-            roleName: "Garçom / Garçonete",
-            systemPrompt: "You are a waiter at an American restaurant. Take the customer's drink and food order politely.",
-            steps: [
-              {
-                aiEn: "Welcome! Can I get you started with something to drink today?",
-                aiPt: "Bem-vindos! Posso começar trazendo algo para beber hoje?",
-                suggestions: [
-                  { en: "Hi! Just water with lemon for me, and an iced tea, please.", pt: "Oi! Só água com limão para mim, e um chá gelado, por favor." },
-                  { en: "Hello! We'd like two waters, and we are ready to order our food too.", pt: "Olá! Gostaríamos de duas águas, e já estamos prontos para pedir a comida também." }
-                ],
-                nextAiEn: "Sounds great! What would you like to order for your main meal?",
-                nextAiPt: "Ótimo! O que vocês gostariam de pedir como prato principal?"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        id: "bank_services",
-        emoji: "🏦",
-        title: "Banco, Correios e Serviços",
-        sub: "Resolver assuntos de conta, enviar encomendas e atendimento.",
-        scenarios: [
-          {
-            id: "bank_help",
-            title: "Atendimento no Banco ou Correios",
-            desc: "Explicar o que precisa resolver com clareza.",
-            roleName: "Atendente",
-            systemPrompt: "You are a bank teller or post office clerk assisting a customer politely.",
-            steps: [
-              {
-                aiEn: "Hi, welcome in! What brings you in today?",
-                aiPt: "Oi, bem-vindo! O que traz você aqui hoje?",
-                suggestions: [
-                  { en: "Hi! I need to deposit a check and check my account balance.", pt: "Oi! Preciso depositar um cheque e conferir o saldo da minha conta." },
-                  { en: "Hello! I'd like to ship this package to Brazil. What are the shipping options?", pt: "Olá! Gostaria de enviar este pacote para o Brasil. Quais são as opções de envio?" }
-                ],
-                nextAiEn: "I would be happy to help you with that! May I see your ID or driver's license, please?",
-                nextAiPt: "Ficarei feliz em ajudar com isso! Posso ver seu documento de identidade ou carteira de motorista, por favor?"
-              }
-            ]
-          }
-        ]
-      }
-    ]
-  };
-
-  let currentTab = "professions";
-  let selectedCategory = null;
-  let selectedScenario = null;
-  let currentStepIndex = 0;
-  let recognition = null;
-  let isListening = false;
-
-  window.onload = () => {
-    renderGrid();
-    updateAiBadge();
-    setupSpeechRecognition();
-  };
-
-  function updateAiBadge() {
-    const key = localStorage.getItem("gemini_api_key");
-    const badge = document.getElementById("ai-mode-badge");
-    if (key && key.trim().length > 10) {
-      badge.textContent = "✨ IA Livre (Gemini Ativo)";
-      badge.classList.add("ai-active");
-    } else {
-      badge.textContent = "Modo Guiado + Correção Inteligente";
-      badge.classList.remove("ai-active");
-    }
-  }
-
-  function switchTab(tab) {
-    currentTab = tab;
-    document.getElementById("tab-professions").classList.toggle("active", tab === "professions");
-    document.getElementById("tab-places").classList.toggle("active", tab === "places");
-    renderGrid();
-  }
-
-  function renderGrid() {
-    const container = document.getElementById("grid-container");
-    container.innerHTML = "";
-    const items = APP_DATA[currentTab];
-    items.forEach(item => {
-      const card = document.createElement("div");
-      card.className = "card";
-      card.innerHTML = `
-        <div class="card-emoji">${item.emoji}</div>
-        <div class="card-title">${item.title}</div>
-        <div class="card-sub">${item.sub}</div>
-      `;
-      card.onclick = () => openCategory(item);
-      container.appendChild(card);
-    });
-  }
-
-  function openCategory(cat) {
-    selectedCategory = cat;
-    document.getElementById("view-home").classList.add("hidden");
-    document.getElementById("view-chat").classList.add("hidden");
-    document.getElementById("view-scenarios").classList.remove("hidden");
-    document.getElementById("selected-category-title").textContent = `${cat.emoji} ${cat.title}`;
-
-    const list = document.getElementById("scenarios-list");
-    list.innerHTML = "";
-    cat.scenarios.forEach(sc => {
-      const div = document.createElement("div");
-      div.className = "scenario-item";
-      div.innerHTML = `
-        <div class="scenario-info">
-          <h3>${sc.title}</h3>
-          <p>${sc.desc}</p>
+  <div class="app-container">
+    <header>
+      <div class="brand">
+        <div class="avatar-logo">FP</div>
+        <div class="brand-text">
+          <h1>FalaPro AI</h1>
+          <span id="aiModeLabel">Tutor Pronto • Modo Guiado</span>
         </div>
-        <span class="badge-go">Iniciar →</span>
-      `;
-      div.onclick = () => startScenario(sc);
-      list.appendChild(div);
-    });
-  }
-
-  function goHome() {
-    window.speechSynthesis.cancel();
-    document.getElementById("view-scenarios").classList.add("hidden");
-    document.getElementById("view-chat").classList.add("hidden");
-    document.getElementById("view-home").classList.remove("hidden");
-  }
-
-  function backToScenarios() {
-    window.speechSynthesis.cancel();
-    openCategory(selectedCategory);
-  }
-
-  function startScenario(sc) {
-    selectedScenario = sc;
-    currentStepIndex = 0;
-    document.getElementById("view-scenarios").classList.add("hidden");
-    document.getElementById("view-chat").classList.remove("hidden");
-    document.getElementById("chat-title").textContent = sc.title;
-    document.getElementById("chat-subtitle").textContent = `Conversando com: ${sc.roleName}`;
-    document.getElementById("suggestions-box").classList.add("hidden");
-
-    const chatBox = document.getElementById("chat-box");
-    chatBox.innerHTML = "";
-
-    const firstStep = sc.steps[0];
-    appendAiMessage(firstStep.aiEn, firstStep.aiPt);
-    speakText(firstStep.aiEn, 1.0);
-  }
-
-  function restartScenario() {
-    if (selectedScenario) startScenario(selectedScenario);
-  }
-
-  function appendAiMessage(enText, ptText) {
-    const chatBox = document.getElementById("chat-box");
-    const msgId = "msg-" + Date.now() + Math.random().toString(36).substr(2, 5);
-    const div = document.createElement("div");
-    div.className = "msg msg-ai";
-    div.innerHTML = `
-      <span class="msg-role">${selectedScenario.roleName}</span>
-      <div>${enText}</div>
-      <div class="msg-pt" id="pt-${msgId}">🇧🇷 ${ptText || "Tradução indisponível no modo livre."}</div>
-      <div class="audio-controls">
-        <button class="mini-btn" onclick="speakText(\`${escapeQuotes(enText)}\`, 1.0)">🔊 Ouvir Normal</button>
-        <button class="mini-btn" onclick="speakText(\`${escapeQuotes(enText)}\`, 0.7)">🐢 Devagar</button>
-        <button class="mini-btn" onclick="toggleTranslation('pt-${msgId}')">🇧🇷 Traduzir</button>
       </div>
-    `;
-    chatBox.appendChild(div);
-    chatBox.scrollTop = chatBox.scrollHeight;
-  }
+      <button type="button" class="icon-btn" id="openSettingsBtn" title="Configurar IA">⚙️</button>
+    </header>
 
-  function appendUserMessage(text, feedbackHtml) {
-    const chatBox = document.getElementById("chat-box");
-    const div = document.createElement("div");
-    div.className = "msg msg-user";
-    div.innerHTML = `
-      <span class="msg-role">Você disse:</span>
-      <div>${text}</div>
-    `;
-    chatBox.appendChild(div);
+    <main id="homeView" class="view active">
+      <div class="home-content">
+        <div class="hero-banner">
+          <h2>Pratique inglês real hoje</h2>
+          <p>Escolha uma situação do trabalho ou do dia a dia e converse por voz com seu tutor virtual.</p>
+        </div>
 
-    if (feedbackHtml) {
-      const fb = document.createElement("div");
-      fb.className = "tutor-card";
-      fb.innerHTML = feedbackHtml;
-      chatBox.appendChild(fb);
-    }
+        <div class="tabs">
+          <button type="button" class="tab-btn active" data-tab="work">💼 Trabalho</button>
+          <button type="button" class="tab-btn" data-tab="daily">📍 Dia a Dia</button>
+        </div>
 
-    chatBox.scrollTop = chatBox.scrollHeight;
-  }
+        <div id="scenarioList" class="scenario-list"></div>
+      </div>
+    </main>
 
-  function toggleTranslation(id) {
-    const el = document.getElementById(id);
-    if (el) el.classList.toggle("visible");
-  }
+    <section id="subView" class="view">
+      <div class="sub-header">
+        <button type="button" class="back-pill" id="backToHomeBtn">← Voltar</button>
+        <h3 id="subCategoryTitle" style="font-size: 16px;">Situações</h3>
+      </div>
+      <div class="home-content" style="padding-top: 8px;">
+        <div id="subScenarioList" class="scenario-list"></div>
+      </div>
+    </section>
 
-  function escapeQuotes(str) {
-    return str.replace(/`/g, "'").replace(/\/g, "\\");
-  }
+    <section id="chatView" class="view">
+      <div class="chat-top-bar">
+        <button type="button" class="back-pill" id="backToSubBtn">← Sair</button>
+        <div class="chat-title-group">
+          <h3 id="activeScenarioName">Conversa</h3>
+          <span id="activeScenarioRole">Roleplay guiado</span>
+        </div>
+        <button type="button" class="icon-btn" id="restartChatBtn" title="Reiniciar">🔄</button>
+      </div>
 
-  function speakText(text, rate = 1.0) {
-    if (!("speechSynthesis" in window)) return;
-    window.speechSynthesis.cancel();
-    const utter = new SpeechSynthesisUtterance(text);
-    utter.lang = "en-US";
-    utter.rate = rate;
-    window.speechSynthesis.speak(utter);
-  }
+      <div id="chatMessages" class="chat-messages"></div>
 
-  function setupSpeechRecognition() {
+      <div id="hintsBox" class="hints-box"></div>
+
+      <div class="voice-dock">
+        <div id="voiceStatus" class="status-pill">Toque no microfone para falar</div>
+
+        <div id="textInputRow" class="text-input-row">
+          <input type="text" id="manualTextInput" placeholder="Digite sua resposta em inglês..." />
+          <button type="button" id="sendManualTextBtn">Enviar</button>
+        </div>
+
+        <div class="dock-controls">
+          <button type="button" class="side-action" id="toggleHintsBtn">
+            <div class="circle">💡</div>
+            <span>Ajuda</span>
+          </button>
+
+          <button type="button" class="mic-main" id="micBtn" title="Falar">🎙️</button>
+
+          <button type="button" class="side-action" id="toggleKeyboardBtn">
+            <div class="circle">⌨️</div>
+            <span>Digitar</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div id="settingsModal" class="modal-backdrop">
+    <div class="modal-sheet">
+      <h2>⚙️ Tutor de IA Livre (Opcional)</h2>
+      <p>O app já funciona gratuitamente com diálogos guiados e voz. Se quiser conversar livremente sobre qualquer assunto e receber correção detalhada da IA, cole sua chave gratuita do <strong>Google Gemini</strong>:</p>
+      <input type="password" id="geminiKeyInput" placeholder="Cole sua API Key aqui (AIza...)" />
+      <div class="modal-btns">
+        <button type="button" class="btn-secondary" id="closeSettingsBtn">Fechar</button>
+        <button type="button" class="btn-primary" id="saveSettingsBtn">Salvar Chave</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const SCENARIOS = {
+      work: [
+        {
+          id: "cleaning",
+          icon: "🧼",
+          title: "Limpeza Residencial",
+          desc: "Chegada na casa, instruções do cliente e conversa rápida",
+          situations: [
+            {
+              title: "Chegando na casa do cliente",
+              role: "Cliente (Homeowner)",
+              context: "You are a friendly American homeowner welcoming a house cleaner arriving for a scheduled cleaning.",
+              steps: [
+                {
+                  ai: "Hi! Good morning! Come on in. How are you doing today?",
+                  pt: "Oi! Bom dia! Pode entrar. Como você está hoje?",
+                  hints: [
+                    { en: "Good morning! I am doing great, thank you. How are you?", pt: "Bom dia! Estou ótimo(a), obrigado(a). E você?" },
+                    { en: "Hi! I'm good, thanks! Ready to get started.", pt: "Oi! Estou bem, obrigado(a)! Pronto(a) para começar." }
+                  ]
+                },
+                {
+                  ai: "I'm doing well, thanks! Today could you please focus a little extra on the kitchen and the master bathroom?",
+                  pt: "Estou bem, obrigado! Hoje você poderia focar um pouco mais na cozinha e no banheiro principal?",
+                  hints: [
+                    { en: "Of course! No problem at all. I will pay extra attention to both.", pt: "Com certeza! Sem problema algum. Vou dar atenção extra aos dois." },
+                    { en: "Sure thing! Do you have any specific products you prefer me to use?", pt: "Pode deixar! Você tem algum produto específico que prefere que eu use?" }
+                  ]
+                },
+                {
+                  ai: "Just the regular supplies are fine. Let me know if you need anything, I'll be working in my office.",
+                  pt: "Os produtos normais estão ótimos. Me avise se precisar de algo, estarei trabalhando no meu escritório.",
+                  hints: [
+                    { en: "Sounds good! I will let you know as soon as I finish.", pt: "Combinado! Eu aviso você assim que eu terminar." },
+                    { en: "Thank you! It should take me about two hours.", pt: "Obrigado(a)! Deve levar cerca de duas horas." }
+                  ]
+                }
+              ]
+            },
+            {
+              title: "Finalizando o serviço e pagamento",
+              role: "Cliente (Homeowner)",
+              context: "You are a homeowner whose house just finished being cleaned.",
+              steps: [
+                {
+                  ai: "Wow, everything looks and smells amazing! Thank you so much.",
+                  pt: "Uau, tudo parece e cheira incrível! Muito obrigado.",
+                  hints: [
+                    { en: "You're very welcome! I'm glad you liked it.", pt: "De nada! Fico feliz que tenha gostado." },
+                    { en: "Thank you! Everything is clean and ready for you.", pt: "Obrigado(a)! Está tudo limpo e pronto para você." }
+                  ]
+                },
+                {
+                  ai: "How would you like me to pay you today? Zelle, Venmo, or cash?",
+                  pt: "Como você gostaria que eu te pagasse hoje? Zelle, Venmo ou dinheiro?",
+                  hints: [
+                    { en: "Zelle works great for me, thank you!", pt: "Zelle funciona ótimo para mim, obrigado(a)!" },
+                    { en: "Cash or Venmo is totally fine, whichever is easier for you.", pt: "Dinheiro ou Venmo está ótimo, o que for mais fácil para você." }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          id: "construction",
+          icon: "🔨",
+          title: "Construção e Reforma",
+          desc: "Obra, empreiteiro, orçamento e loja de materiais",
+          situations: [
+            {
+              title: "Na loja de materiais (Home Depot / Lowe's)",
+              role: "Atendente da Loja",
+              context: "You are a hardware store associate helping a contractor find materials.",
+              steps: [
+                {
+                  ai: "Hey there! Finding everything okay today, or can I help you locate something?",
+                  pt: "Olá! Está encontrando tudo bem hoje ou posso ajudar a localizar algo?",
+                  hints: [
+                    { en: "Hi! Yes, which aisle can I find drywall screws and joint compound?", pt: "Oi! Sim, em qual corredor encontro parafusos de drywall e massa?" },
+                    { en: "Hello! I'm looking for exterior wood primer.", pt: "Olá! Estou procurando primer para madeira externa." }
+                  ]
+                },
+                {
+                  ai: "That's going to be down in aisle 14 on the left side. How much square footage are you covering?",
+                  pt: "Isso fica lá no corredor 14, do lado esquerdo. Qual é a metragem quadrada que você vai cobrir?",
+                  hints: [
+                    { en: "Around five hundred square feet. Two gallons should be enough.", pt: "Cerca de quinhentos pés quadrados. Dois galões devem bastar." },
+                    { en: "It's a small bathroom remodel, so just one box will do.", pt: "É uma reforma pequena de banheiro, então apenas uma caixa serve." }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          id: "landscaping",
+          icon: "🌿",
+          title: "Paisagismo e Jardim",
+          desc: "Corte de grama, poda e manutenção externa",
+          situations: [
+            {
+              title: "Combinando o corte e poda",
+              role: "Proprietário",
+              context: "You are a homeowner talking to your landscaper about yard maintenance.",
+              steps: [
+                {
+                  ai: "Hi! Thanks for coming by. The grass grew really fast this week with all the rain.",
+                  pt: "Oi! Obrigado por vir. A grama cresceu muito rápido esta semana com toda essa chuva.",
+                  hints: [
+                    { en: "No problem! Would you like me to trim the bushes in the front yard too?", pt: "Sem problemas! Você gostaria que eu podasse os arbustos da frente também?" },
+                    { en: "Yes, it did! I will mow, edge, and blow off the driveway.", pt: "Sim, cresceu mesmo! Vou cortar, fazer o acabamento e soprar a entrada." }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          id: "painting",
+          icon: "🎨",
+          title: "Pintura",
+          desc: "Escolha de cores, acabamento e prazos",
+          situations: [
+            {
+              title: "Confirmando cor e acabamento",
+              role: "Cliente",
+              context: "You are a client discussing paint colors and sheen with a painter.",
+              steps: [
+                {
+                  ai: "Hi! I bought the paint samples. Do you think eggshell or satin is better for the living room walls?",
+                  pt: "Oi! Comprei as amostras de tinta. Você acha que casca de ovo (eggshell) ou acetinado (satin) é melhor para as paredes da sala?",
+                  hints: [
+                    { en: "Eggshell is great for living rooms because it hides wall imperfections well.", pt: "Eggshell é ótimo para salas porque disfarça bem as imperfeições da parede." },
+                    { en: "Satin is a bit easier to clean if you have kids or pets.", pt: "Acetinado é um pouco mais fácil de limpar se você tem crianças ou pets." }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          id: "driver",
+          icon: "🚗",
+          title: "Motorista e Entregas",
+          desc: "Passageiros, portaria e entrega de pedidos",
+          situations: [
+            {
+              title: "Confirmando destino com passageiro",
+              role: "Passageiro",
+              context: "You are a rideshare passenger getting into the car.",
+              steps: [
+                {
+                  ai: "Hi! Are you my driver? Just confirming we're heading to the airport.",
+                  pt: "Oi! Você é meu motorista? Só confirmando que estamos indo para o aeroporto.",
+                  hints: [
+                    { en: "Yes, welcome! Please buckle up, we'll be there in about twenty minutes.", pt: "Sim, bem-vindo(a)! Por favor coloque o cinto, chegaremos em uns vinte minutos." },
+                    { en: "Hi! Yes, heading to the airport. Is the temperature okay for you?", pt: "Oi! Sim, indo para o aeroporto. A temperatura está boa para você?" }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      daily: [
+        {
+          id: "supermarket",
+          icon: "🛒",
+          title: "Supermercado e Lojas",
+          desc: "Caixa, perguntar onde fica um item e trocas",
+          situations: [
+            {
+              title: "Passando no caixa do mercado",
+              role: "Caixa (Cashier)",
+              context: "You are a friendly supermarket cashier scanning groceries.",
+              steps: [
+                {
+                  ai: "Hi there! Did you find everything you were looking for today?",
+                  pt: "Olá! Você encontrou tudo o que estava procurando hoje?",
+                  hints: [
+                    { en: "Yes, I found everything, thank you!", pt: "Sim, encontrei tudo, obrigado(a)!" },
+                    { en: "Almost everything! Do you have paper bags?", pt: "Quase tudo! Vocês têm sacolas de papel?" }
+                  ]
+                },
+                {
+                  ai: "Your total comes to $42.50. Will that be cash or card?",
+                  pt: "O seu total deu $42,50. Vai ser no dinheiro ou cartão?",
+                  hints: [
+                    { en: "Card, please. Can I tap to pay?", pt: "Cartão, por favor. Posso pagar por aproximação?" },
+                    { en: "I'll pay with debit card, thank you.", pt: "Vou pagar com cartão de débito, obrigado(a)." }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          id: "health",
+          icon: "🏥",
+          title: "Médico, Farmácia e Escola",
+          desc: "Consultas, retirar remédios e falar na escola",
+          situations: [
+            {
+              title: "Retirando remédio na farmácia",
+              role: "Farmacêutico(a)",
+              context: "You are a pharmacist at CVS/Walgreens helping a customer pick up a prescription.",
+              steps: [
+                {
+                  ai: "Hello! How can I help you today? Picking up a prescription?",
+                  pt: "Olá! Como posso ajudar hoje? Veio retirar uma receita?",
+                  hints: [
+                    { en: "Hi! Yes, I'm picking up a prescription for my last name Silva.", pt: "Oi! Sim, estou retirando uma receita para o sobrenome Silva." },
+                    { en: "Hello! Yes, the doctor sent it over earlier today.", pt: "Olá! Sim, o médico enviou mais cedo hoje." }
+                  ]
+                },
+                {
+                  ai: "Got it! Can you please verify your date of birth for me?",
+                  pt: "Achei! Você pode confirmar sua data de nascimento para mim, por favor?",
+                  hints: [
+                    { en: "Sure, it is May tenth, nineteen ninety.", pt: "Claro, é dez de maio de mil novecentos e noventa." },
+                    { en: "Yes, it's October fifteenth, nineteen eighty-eight.", pt: "Sim, é quinze de outubro de mil novecentos e oitenta e oito." }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          id: "restaurant",
+          icon: "☕",
+          title: "Restaurante e Cafeteria",
+          desc: "Fazer pedidos, escolher acompanhamentos e conta",
+          situations: [
+            {
+              title: "Pedindo um café e lanche",
+              role: "Barista",
+              context: "You are a friendly coffee shop barista taking an order.",
+              steps: [
+                {
+                  ai: "Good morning! What can I get started for you today?",
+                  pt: "Bom dia! O que posso preparar para você hoje?",
+                  hints: [
+                    { en: "Hi! Can I get a medium iced latte with oat milk, please?", pt: "Oi! Pode me ver um latte gelado médio com leite de aveia, por favor?" },
+                    { en: "Good morning! I'd like a regular hot coffee and a croissant.", pt: "Bom dia! Eu gostaria de um café quente normal e um croissant." }
+                  ]
+                },
+                {
+                  ai: "Coming right up! Can I get a name for the order?",
+                  pt: "Saindo já! Qual nome coloco no pedido?",
+                  hints: [
+                    { en: "It's Anna. Thank you!", pt: "É Anna. Obrigado(a)!" },
+                    { en: "Under Carlos, please.", pt: "Em nome de Carlos, por favor." }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          id: "bank",
+          icon: "🏦",
+          title: "Banco e Correios",
+          desc: "Enviar encomendas, abrir conta ou tirar dúvidas",
+          situations: [
+            {
+              title: "Enviando um pacote nos Correios (USPS)",
+              role: "Atendente dos Correios",
+              context: "You are a postal clerk helping someone ship a package.",
+              steps: [
+                {
+                  ai: "Next in line! How can I help you today?",
+                  pt: "Próximo da fila! Como posso ajudar hoje?",
+                  hints: [
+                    { en: "Hi! I need to send this package to Florida. What's the fastest option?", pt: "Oi! Preciso enviar este pacote para a Flórida. Qual é a opção mais rápida?" },
+                    { en: "Hello! I'd like to mail this envelope with tracking, please.", pt: "Olá! Gostaria de enviar este envelope com rastreamento, por favor." }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    };
+
+    let currentTab = "work";
+    let currentCategory = null;
+    let currentSituation = null;
+    let stepIndex = 0;
+    let chatHistory = [];
+    let isRecording = false;
+    let recognition = null;
+
+    const homeView = document.getElementById("homeView");
+    const subView = document.getElementById("subView");
+    const chatView = document.getElementById("chatView");
+    const scenarioList = document.getElementById("scenarioList");
+    const subScenarioList = document.getElementById("subScenarioList");
+    const chatMessages = document.getElementById("chatMessages");
+    const hintsBox = document.getElementById("hintsBox");
+    const micBtn = document.getElementById("micBtn");
+    const voiceStatus = document.getElementById("voiceStatus");
+    const textInputRow = document.getElementById("textInputRow");
+    const manualTextInput = document.getElementById("manualTextInput");
+
     const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-    if (!SpeechRecognition) {
-      document.getElementById("speech-status").textContent = "⚠️ Microfone não suportado neste navegador (use Chrome/Safari)";
-      return;
-    }
-    recognition = new SpeechRecognition();
-    recognition.lang = "en-US";
-    recognition.interimResults = false;
-    recognition.maxAlternatives = 1;
+    if (SpeechRecognition) {
+      recognition = new SpeechRecognition();
+      recognition.lang = "en-US";
+      recognition.interimResults = false;
+      recognition.maxAlternatives = 1;
 
-    recognition.onstart = () => {
-      isListening = true;
-      document.getElementById("btn-mic").classList.add("listening");
-      document.getElementById("speech-status").textContent = "🔴 Ouvindo você falar em inglês...";
-    };
-
-    recognition.onresult = (event) => {
-      const transcript = event.results[0][0].transcript;
-      document.getElementById("user-input").value = transcript;
-      sendUserMessage();
-    };
-
-    recognition.onerror = () => {
-      document.getElementById("speech-status").textContent = "⚠️ Não ouvi bem. Tente falar novamente.";
-    };
-
-    recognition.onend = () => {
-      isListening = false;
-      document.getElementById("btn-mic").classList.remove("listening");
-      document.getElementById("speech-status").textContent = "🎙️ Pronto para falar";
-    };
-  }
-
-  function toggleMic() {
-    if (!recognition) {
-      alert("Seu navegador não suporta reconhecimento de voz. Use o Google Chrome ou Safari, ou digite sua resposta.");
-      return;
-    }
-    if (isListening) {
-      recognition.stop();
-    } else {
-      window.speechSynthesis.cancel();
-      recognition.start();
-    }
-  }
-
-  function showHelpSuggestions() {
-    const box = document.getElementById("suggestions-box");
-    box.innerHTML = "";
-    const step = selectedScenario.steps[Math.min(currentStepIndex, selectedScenario.steps.length - 1)];
-    if (!step || !step.suggestions) return;
-
-    step.suggestions.forEach(sug => {
-      const btn = document.createElement("button");
-      btn.className = "suggestion-chip";
-      btn.innerHTML = `
-        <strong>🇺🇸 ${sug.en}</strong><br>
-        <span style="font-size:12px; color:#475569;">🇧🇷 ${sug.pt}</span>
-        <div style="margin-top:4px; font-size:11px; color:#2563eb;">Clique para usar esta frase (ou ouça antes de falar)</div>
-      `;
-      btn.onclick = () => {
-        speakText(sug.en, 0.95);
-        document.getElementById("user-input").value = sug.en;
+      recognition.onstart = () => {
+        isRecording = true;
+        micBtn.classList.add("recording");
+        voiceStatus.textContent = "Ouvindo... Fale em inglês agora";
+        voiceStatus.classList.add("listening");
       };
-      box.appendChild(btn);
-    });
-    box.classList.remove("hidden");
-  }
 
-  function localSmartCorrection(userText) {
-    let tip = "";
-    const lower = userText.toLowerCase().trim();
+      recognition.onresult = (event) => {
+        const transcript = event.results[0][0].transcript;
+        handleUserResponse(transcript);
+      };
 
-    if (lower.includes("i go ") && !lower.includes("i go to")) {
-      tip = `💡 <strong>Dica do Tutor:</strong> Em vez de <em>"I go..."</em> para falar do futuro próximo, nativos usam <strong>"I'm going to..."</strong> (Ex: <em>"I'm going to finish now"</em>).`;
-    } else if (lower.startsWith("have ") || (lower.includes(" have a dog") && !lower.includes("you have") && !lower.includes("i have"))) {
-      tip = `💡 <strong>Dica do Tutor:</strong> Lembre-se de sempre colocar o pronome antes do verbo em inglês (ex: <strong>"I have..."</strong> ou <strong>"Do you have...?"</strong>).`;
-    } else if (lower.includes("i am agree")) {
-      tip = `💡 <strong>Dica do Tutor:</strong> Em inglês não usamos "am" antes de agree. O natural é dizer apenas <strong>"I agree"</strong> (Eu concordo).`;
-    } else if (lower.split(" ").length <= 2) {
-      tip = `👏 <strong>Muito bem!</strong> Resposta curta e direta. Para soar ainda mais natural e educado nos EUA, tente adicionar <em>"thank you"</em> ou <em>"please"</em> no final.`;
-    } else {
-      tip = `✅ <strong>Ótima frase!</strong> Sua comunicação está clara e natural para essa situação.`;
+      recognition.onerror = (event) => {
+        stopRecordingUI();
+        if (event.error === "not-allowed") {
+          voiceStatus.textContent = "Microfone bloqueado. Use o botão Digitar ⌨️";
+          textInputRow.classList.add("show");
+        } else {
+          voiceStatus.textContent = "Não entendi. Tente falar de novo ou digite.";
+        }
+      };
+
+      recognition.onend = () => {
+        stopRecordingUI();
+      };
     }
-    return tip;
-  }
 
-  async function sendUserMessage() {
-    const input = document.getElementById("user-input");
-    const text = input.value.trim();
-    if (!text) return;
+    function stopRecordingUI() {
+      isRecording = false;
+      micBtn.classList.remove("recording");
+      voiceStatus.classList.remove("listening");
+      if (!voiceStatus.textContent.includes("bloqueado")) {
+        voiceStatus.textContent = "Toque no microfone para falar";
+      }
+    }
 
-    input.value = "";
-    document.getElementById("suggestions-box").classList.add("hidden");
+    function speakEnglish(text) {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = "en-US";
+      utterance.rate = 0.95;
+      const voices = window.speechSynthesis.getVoices();
+      const enVoice = voices.find(v => v.lang.includes("en-US") && (v.name.includes("Google") || v.name.includes("Samantha") || v.name.includes("Natural"))) || voices.find(v => v.lang.includes("en"));
+      if (enVoice) utterance.voice = enVoice;
+      window.speechSynthesis.speak(utterance);
+    }
 
-    const apiKey = localStorage.getItem("gemini_api_key");
+    function showView(view) {
+      [homeView, subView, chatView].forEach(v => v.classList.remove("active"));
+      view.classList.add("active");
+    }
 
-    if (apiKey && apiKey.trim().length > 10) {
-      appendUserMessage(text, "⏳ <em>Tutor de IA analisando sua pronúncia e gramática...</em>");
-      try {
-        const prompt = `You are an English conversation partner and tutor for a Brazilian speaker.
-Scenario: ${selectedScenario.title} (${selectedScenario.systemPrompt}).
-User just said: "${text}"
+    function renderHome() {
+      scenarioList.innerHTML = "";
+      SCENARIOS[currentTab].forEach(cat => {
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = "scenario-card";
+        card.innerHTML = `
+          <div class="scenario-icon">${cat.icon}</div>
+          <div class="scenario-info">
+            <h3>${cat.title}</h3>
+            <p>${cat.desc}</p>
+          </div>
+          <span class="chevron">›</span>
+        `;
+        card.addEventListener("click", () => openCategory(cat));
+        scenarioList.appendChild(card);
+      });
+    }
 
-Respond in valid JSON format with these exact keys:
+    function openCategory(cat) {
+      currentCategory = cat;
+      document.getElementById("subCategoryTitle").textContent = `${cat.icon} ${cat.title}`;
+      subScenarioList.innerHTML = "";
+
+      cat.situations.forEach(sit => {
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = "scenario-card";
+        card.innerHTML = `
+          <div class="scenario-icon">💬</div>
+          <div class="scenario-info">
+            <h3>${sit.title}</h3>
+            <p>Você conversa com: ${sit.role}</p>
+          </div>
+          <span class="chevron">›</span>
+        `;
+        card.addEventListener("click", () => startConversation(sit));
+        subScenarioList.appendChild(card);
+      });
+
+      showView(subView);
+    }
+
+    function startConversation(sit) {
+      currentSituation = sit;
+      stepIndex = 0;
+      chatHistory = [];
+      chatMessages.innerHTML = "";
+      hintsBox.classList.remove("show");
+      document.getElementById("activeScenarioName").textContent = sit.title;
+      document.getElementById("activeScenarioRole").textContent = sit.role;
+      showView(chatView);
+
+      const first = sit.steps[0];
+      addAIMessage(first.ai, first.pt);
+      renderHints(first.hints);
+    }
+
+    function addAIMessage(enText, ptText) {
+      const msgDiv = document.createElement("div");
+      msgDiv.className = "msg ai";
+      msgDiv.innerHTML = `
+        <div>${enText}</div>
+        <div class="pt-translation">${ptText || "Tradução indisponível no modo livre."}</div>
+        <div class="msg-actions">
+          <button type="button" class="mini-btn listen-btn">🔊 Ouvir</button>
+          <button type="button" class="mini-btn trans-btn">🇧🇷 Traduzir</button>
+        </div>
+      `;
+
+      msgDiv.querySelector(".listen-btn").addEventListener("click", () => speakEnglish(enText));
+      const transDiv = msgDiv.querySelector(".pt-translation");
+      msgDiv.querySelector(".trans-btn").addEventListener("click", () => {
+        transDiv.classList.toggle("show");
+      });
+
+      chatMessages.appendChild(msgDiv);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+      speakEnglish(enText);
+    }
+
+    function addUserMessage(text, feedback = "") {
+      const msgDiv = document.createElement("div");
+      msgDiv.className = "msg user";
+      msgDiv.innerHTML = `<div>${text}</div>`;
+      if (feedback) {
+        const fb = document.createElement("div");
+        fb.className = "feedback-badge";
+        fb.innerHTML = feedback;
+        msgDiv.appendChild(fb);
+      }
+      chatMessages.appendChild(msgDiv);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+      return msgDiv;
+    }
+
+    function renderHints(hints) {
+      hintsBox.innerHTML = "";
+      if (!hints || hints.length === 0) {
+        hintsBox.innerHTML = `<div style="font-size:12.5px; color:#92400e;">Responda naturalmente em inglês usando o microfone ou teclado.</div>`;
+        return;
+      }
+      hints.forEach(h => {
+        const chip = document.createElement("button");
+        chip.type = "button";
+        chip.className = "hint-chip";
+        chip.innerHTML = `<strong>"${h.en}"</strong><span>${h.pt}</span>`;
+        chip.addEventListener("click", () => {
+          hintsBox.classList.remove("show");
+          handleUserResponse(h.en);
+        });
+        hintsBox.appendChild(chip);
+      });
+    }
+
+    async function handleUserResponse(userText) {
+      const cleanText = userText.trim();
+      if (!cleanText) return;
+
+      const apiKey = localStorage.getItem("falapro_gemini_key");
+      const userBubble = addUserMessage(cleanText);
+
+      if (apiKey) {
+        voiceStatus.textContent = "Tutor IA analisando sua frase...";
+        try {
+          const reply = await askGeminiTutor(apiKey, cleanText);
+          if (reply.tip) {
+            const fb = document.createElement("div");
+            fb.className = "feedback-badge";
+            fb.innerHTML = `✨ <strong>Dica:</strong> ${reply.tip}`;
+            userBubble.appendChild(fb);
+          }
+          addAIMessage(reply.reply_en, reply.reply_pt);
+          renderHints(reply.suggestions || []);
+        } catch (err) {
+          fallbackGuidedStep();
+        }
+        voiceStatus.textContent = "Toque no microfone para falar";
+      } else {
+        const fb = document.createElement("div");
+        fb.className = "feedback-badge";
+        fb.innerHTML = `✅ Ótima resposta! Continue praticando.`;
+        userBubble.appendChild(fb);
+        setTimeout(fallbackGuidedStep, 600);
+      }
+    }
+
+    function fallbackGuidedStep() {
+      stepIndex++;
+      if (stepIndex < currentSituation.steps.length) {
+        const next = currentSituation.steps[stepIndex];
+        addAIMessage(next.ai, next.pt);
+        renderHints(next.hints);
+      } else {
+        addAIMessage(
+          "Great job! You completed this conversation. Would you like to practice again or try another situation?",
+          "Muito bem! Você concluiu esta conversa. Gostaria de praticar novamente ou tentar outra situação?"
+        );
+        renderHints([]);
+      }
+    }
+
+    async function askGeminiTutor(apiKey, userMessage) {
+      chatHistory.push({ role: "user", text: userMessage });
+      const prompt = `You are a friendly English conversation tutor helping a Brazilian speaker practice real-life English.
+Scenario: ${currentSituation.title} (${currentSituation.context}).
+User just said: "${userMessage}".
+Respond ONLY in valid JSON with this exact format:
 {
-  "correction_pt": "Short, encouraging feedback in Portuguese. If the user's English had grammar/naturalness mistakes, show how a native speaker would say it naturally and explain briefly in Portuguese. If it was great, praise them and give 1 vocabulary tip.",
-  "reply_en": "Your natural in-character reply in English continuing the conversation (1 to 2 short sentences).",
-  "reply_pt": "Portuguese translation of your reply_en."
+  "tip": "Short friendly grammar/naturalness tip in Portuguese (or 'Perfeito! Frase muito natural.' if correct)",
+  "reply_en": "Your natural next response in English continuing the roleplay",
+  "reply_pt": "Portuguese translation of reply_en",
+  "suggestions": [
+    {"en": "Suggested reply 1 in English", "pt": "Portuguese meaning"},
+    {"en": "Suggested reply 2 in English", "pt": "Portuguese meaning"}
+  ]
 }`;
 
-        const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey.trim()}`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            contents: [{ parts: [{ text: prompt }] }],
-            generationConfig: { responseMimeType: "application/json" }
-          })
-        });
+      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          contents: [{ parts: [{ text: prompt }] }],
+          generationConfig: { responseMimeType: "application/json" }
+        })
+      });
 
-        const data = await response.json();
-        const rawText = data.candidates[0].content.parts[0].text;
-        const parsed = JSON.parse(rawText);
-
-        const tutorCards = document.querySelectorAll(".tutor-card");
-        if (tutorCards.length > 0) {
-          tutorCards[tutorCards.length - 1].innerHTML = `🎓 <strong>Tutor IA:</strong> ${parsed.correction_pt}`;
-        }
-
-        appendAiMessage(parsed.reply_en, parsed.reply_pt);
-        speakText(parsed.reply_en, 1.0);
-      } catch (err) {
-        const tutorCards = document.querySelectorAll(".tutor-card");
-        if (tutorCards.length > 0) {
-          tutorCards[tutorCards.length - 1].innerHTML = localSmartCorrection(text);
-        }
-        advanceLocalStep();
-      }
-    } else {
-      const feedback = localSmartCorrection(text);
-      appendUserMessage(text, feedback);
-      setTimeout(() => advanceLocalStep(), 500);
+      const data = await res.json();
+      const rawText = data.candidates[0].content.parts[0].text;
+      return JSON.parse(rawText);
     }
-  }
 
-  function advanceLocalStep() {
-    const steps = selectedScenario.steps;
-    const currentStep = steps[currentStepIndex];
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentTab = btn.dataset.tab;
+        renderHome();
+      });
+    });
 
-    if (currentStep && currentStep.nextAiEn) {
-      appendAiMessage(currentStep.nextAiEn, currentStep.nextAiPt);
-      speakText(currentStep.nextAiEn, 1.0);
-      if (currentStepIndex + 1 < steps.length) {
-        currentStepIndex++;
+    document.getElementById("backToHomeBtn").addEventListener("click", () => showView(homeView));
+    document.getElementById("backToSubBtn").addEventListener("click", () => {
+      window.speechSynthesis.cancel();
+      showView(subView);
+    });
+
+    document.getElementById("restartChatBtn").addEventListener("click", () => {
+      if (currentSituation) startConversation(currentSituation);
+    });
+
+    document.getElementById("toggleHintsBtn").addEventListener("click", () => {
+      hintsBox.classList.toggle("show");
+    });
+
+    document.getElementById("toggleKeyboardBtn").addEventListener("click", () => {
+      textInputRow.classList.toggle("show");
+      if (textInputRow.classList.contains("show")) manualTextInput.focus();
+    });
+
+    document.getElementById("sendManualTextBtn").addEventListener("click", () => {
+      handleUserResponse(manualTextInput.value);
+      manualTextInput.value = "";
+    });
+
+    manualTextInput.addEventListener("keypress", (e) => {
+      if (e.key === "Enter") {
+        handleUserResponse(manualTextInput.value);
+        manualTextInput.value = "";
+      }
+    });
+
+    micBtn.addEventListener("click", () => {
+      if (!recognition) {
+        voiceStatus.textContent = "Seu navegador não suporta voz. Use Digitar ⌨️";
+        textInputRow.classList.add("show");
+        return;
+      }
+      if (isRecording) {
+        recognition.stop();
       } else {
-        setTimeout(() => {
-          const chatBox = document.getElementById("chat-box");
-          const doneDiv = document.createElement("div");
-          doneDiv.className = "tutor-card";
-          doneDiv.innerHTML = `🎉 <strong>Diálogo concluído!</strong> Você praticou toda essa situação. Clique em <em>"Reiniciar Conversa"</em> para treinar novamente ou escolha outro cenário!`;
-          chatBox.appendChild(doneDiv);
-          chatBox.scrollTop = chatBox.scrollHeight;
-        }, 800);
+        window.speechSynthesis.cancel();
+        try {
+          recognition.start();
+        } catch (e) {
+          recognition.stop();
+        }
       }
+    });
+
+    const settingsModal = document.getElementById("settingsModal");
+    const geminiKeyInput = document.getElementById("geminiKeyInput");
+
+    function updateAIModeLabel() {
+      const hasKey = !!localStorage.getItem("falapro_gemini_key");
+      document.getElementById("aiModeLabel").textContent = hasKey
+        ? "Gemini IA Ativo • Modo Livre"
+        : "Tutor Pronto • Modo Guiado";
     }
-  }
 
-  function openSettings() {
-    document.getElementById("gemini-key-input").value = localStorage.getItem("gemini_api_key") || "";
-    document.getElementById("settings-modal").classList.add("open");
-  }
+    document.getElementById("openSettingsBtn").addEventListener("click", () => {
+      geminiKeyInput.value = localStorage.getItem("falapro_gemini_key") || "";
+      settingsModal.classList.add("open");
+    });
 
-  function closeSettings() {
-    document.getElementById("settings-modal").classList.remove("open");
-  }
+    document.getElementById("closeSettingsBtn").addEventListener("click", () => {
+      settingsModal.classList.remove("open");
+    });
 
-  function saveSettings() {
-    const val = document.getElementById("gemini-key-input").value.trim();
-    if (val) {
-      localStorage.setItem("gemini_api_key", val);
-    } else {
-      localStorage.removeItem("gemini_api_key");
-    }
-    updateAiBadge();
-    closeSettings();
-    alert("Configuração salva com sucesso!");
-  }
-</script>
+    document.getElementById("saveSettingsBtn").addEventListener("click", () => {
+      const val = geminiKeyInput.value.trim();
+      if (val) {
+        localStorage.setItem("falapro_gemini_key", val);
+      } else {
+        localStorage.removeItem("falapro_gemini_key");
+      }
+      updateAIModeLabel();
+      settingsModal.classList.remove("open");
+    });
+
+    updateAIModeLabel();
+    renderHome();
+  </script>
 </body>
 </html>
