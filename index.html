@@ -103,6 +103,12 @@
       display: inline-block;
     }
 
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
     .icon-btn {
       background: var(--bg);
       border: 1px solid var(--border);
@@ -236,6 +242,17 @@
       font-size: 12.5px;
       color: var(--text-sub);
       line-height: 1.35;
+    }
+
+    .saved-badge {
+      display: inline-block;
+      margin-top: 5px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--accent);
+      background: #ecfdf5;
+      padding: 2px 8px;
+      border-radius: 99px;
     }
 
     .chevron {
@@ -598,6 +615,27 @@
       font-weight: 600;
       cursor: pointer;
     }
+
+    .toast {
+      position: fixed;
+      bottom: 90px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: white;
+      padding: 10px 18px;
+      border-radius: 99px;
+      font-size: 13px;
+      font-weight: 600;
+      z-index: 100;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
   </style>
 </head>
 <body>
@@ -610,14 +648,17 @@
           <span id="aiModeLabel">Tutor Pronto • Modo Guiado</span>
         </div>
       </div>
-      <button type="button" class="icon-btn" id="openSettingsBtn" title="Configurar IA">⚙️</button>
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="shareAppBtn" title="Compartilhar App">📤</button>
+        <button type="button" class="icon-btn" id="openSettingsBtn" title="Configurar IA">⚙️</button>
+      </div>
     </header>
 
-    <main id="homeView" class="view active">
+    <section id="homeView" class="view active">
       <div class="home-content">
         <div class="hero-banner">
           <h2>Pratique inglês real hoje</h2>
-          <p>Escolha uma situação do trabalho ou do dia a dia e converse por voz com seu tutor virtual.</p>
+          <p>Escolha uma situação do trabalho ou do dia a dia. Suas conversas ficam salvas automaticamente no aparelho.</p>
         </div>
 
         <div class="tabs">
@@ -627,12 +668,12 @@
 
         <div id="scenarioList" class="scenario-list"></div>
       </div>
-    </main>
+    </section>
 
     <section id="subView" class="view">
       <div class="sub-header">
         <button type="button" class="back-pill" id="backToHomeBtn">← Voltar</button>
-        <h3 id="subCategoryTitle" style="font-size: 16px;">Situações</h3>
+        <h3 id="subCategoryTitle" style="font-size: 16px; font-weight: 700;">Situações</h3>
       </div>
       <div class="home-content" style="padding-top: 8px;">
         <div id="subScenarioList" class="scenario-list"></div>
@@ -646,7 +687,7 @@
           <h3 id="activeScenarioName">Conversa</h3>
           <span id="activeScenarioRole">Roleplay guiado</span>
         </div>
-        <button type="button" class="icon-btn" id="restartChatBtn" title="Reiniciar">🔄</button>
+        <button type="button" class="icon-btn" id="restartChatBtn" title="Reiniciar e limpar conversa">🔄</button>
       </div>
 
       <div id="chatMessages" class="chat-messages"></div>
@@ -678,11 +719,13 @@
     </section>
   </div>
 
+  <div id="toast" class="toast">Link copiado!</div>
+
   <div id="settingsModal" class="modal-backdrop">
     <div class="modal-sheet">
       <h2>⚙️ Tutor de IA Livre (Opcional)</h2>
       <p>O app já funciona gratuitamente com diálogos guiados e voz. Se quiser conversar livremente sobre qualquer assunto e receber correção detalhada da IA, cole sua chave gratuita do <strong>Google Gemini</strong>:</p>
-      <input type="password" id="geminiKeyInput" placeholder="Cole sua API Key aqui (AIza...)" />
+      <input type="password" id="geminiKeyInput" placeholder="Cole sua chave API (AIza...)" />
       <div class="modal-btns">
         <button type="button" class="btn-secondary" id="closeSettingsBtn">Fechar</button>
         <button type="button" class="btn-primary" id="saveSettingsBtn">Salvar Chave</button>
@@ -700,6 +743,7 @@
           desc: "Chegada na casa, instruções do cliente e conversa rápida",
           situations: [
             {
+              id: "clean_arrival",
               title: "Chegando na casa do cliente",
               role: "Cliente (Homeowner)",
               context: "You are a friendly American homeowner welcoming a house cleaner arriving for a scheduled cleaning.",
@@ -731,6 +775,7 @@
               ]
             },
             {
+              id: "clean_payment",
               title: "Finalizando o serviço e pagamento",
               role: "Cliente (Homeowner)",
               context: "You are a homeowner whose house just finished being cleaned.",
@@ -762,6 +807,7 @@
           desc: "Obra, empreiteiro, orçamento e loja de materiais",
           situations: [
             {
+              id: "const_store",
               title: "Na loja de materiais (Home Depot / Lowe's)",
               role: "Atendente da Loja",
               context: "You are a hardware store associate helping a contractor find materials.",
@@ -793,6 +839,7 @@
           desc: "Corte de grama, poda e manutenção externa",
           situations: [
             {
+              id: "land_yard",
               title: "Combinando o corte e poda",
               role: "Proprietário",
               context: "You are a homeowner talking to your landscaper about yard maintenance.",
@@ -816,6 +863,7 @@
           desc: "Escolha de cores, acabamento e prazos",
           situations: [
             {
+              id: "paint_color",
               title: "Confirmando cor e acabamento",
               role: "Cliente",
               context: "You are a client discussing paint colors and sheen with a painter.",
@@ -839,6 +887,7 @@
           desc: "Passageiros, portaria e entrega de pedidos",
           situations: [
             {
+              id: "driver_airport",
               title: "Confirmando destino com passageiro",
               role: "Passageiro",
               context: "You are a rideshare passenger getting into the car.",
@@ -864,6 +913,7 @@
           desc: "Caixa, perguntar onde fica um item e trocas",
           situations: [
             {
+              id: "market_checkout",
               title: "Passando no caixa do mercado",
               role: "Caixa (Cashier)",
               context: "You are a friendly supermarket cashier scanning groceries.",
@@ -895,6 +945,7 @@
           desc: "Consultas, retirar remédios e falar na escola",
           situations: [
             {
+              id: "pharmacy_pickup",
               title: "Retirando remédio na farmácia",
               role: "Farmacêutico(a)",
               context: "You are a pharmacist at CVS/Walgreens helping a customer pick up a prescription.",
@@ -926,6 +977,7 @@
           desc: "Fazer pedidos, escolher acompanhamentos e conta",
           situations: [
             {
+              id: "coffee_order",
               title: "Pedindo um café e lanche",
               role: "Barista",
               context: "You are a friendly coffee shop barista taking an order.",
@@ -957,6 +1009,7 @@
           desc: "Enviar encomendas, abrir conta ou tirar dúvidas",
           situations: [
             {
+              id: "usps_package",
               title: "Enviando um pacote nos Correios (USPS)",
               role: "Atendente dos Correios",
               context: "You are a postal clerk helping someone ship a package.",
@@ -976,11 +1029,13 @@
       ]
     };
 
+    const STORAGE_PREFIX = "falapro_chat_v1_";
     let currentTab = "work";
     let currentCategory = null;
     let currentSituation = null;
     let stepIndex = 0;
-    let chatHistory = [];
+    let savedMessages = [];
+    let currentHints = [];
     let isRecording = false;
     let recognition = null;
 
@@ -995,6 +1050,42 @@
     const voiceStatus = document.getElementById("voiceStatus");
     const textInputRow = document.getElementById("textInputRow");
     const manualTextInput = document.getElementById("manualTextInput");
+    const toastEl = document.getElementById("toast");
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      setTimeout(() => toastEl.classList.remove("show"), 2600);
+    }
+
+    function getSavedState(sitId) {
+      try {
+        const raw = localStorage.getItem(STORAGE_PREFIX + sitId);
+        return raw ? JSON.parse(raw) : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function saveCurrentState() {
+      if (!currentSituation) return;
+      try {
+        localStorage.setItem(
+          STORAGE_PREFIX + currentSituation.id,
+          JSON.stringify({
+            stepIndex,
+            messages: savedMessages,
+            hints: currentHints
+          })
+        );
+      } catch (e) {}
+    }
+
+    function clearSavedState(sitId) {
+      try {
+        localStorage.removeItem(STORAGE_PREFIX + sitId);
+      } catch (e) {}
+    }
 
     const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
     if (SpeechRecognition) {
@@ -1059,6 +1150,7 @@
     function renderHome() {
       scenarioList.innerHTML = "";
       SCENARIOS[currentTab].forEach(cat => {
+        const hasSaved = cat.situations.some(s => !!getSavedState(s.id));
         const card = document.createElement("button");
         card.type = "button";
         card.className = "scenario-card";
@@ -1067,8 +1159,9 @@
           <div class="scenario-info">
             <h3>${cat.title}</h3>
             <p>${cat.desc}</p>
+            ${hasSaved ? '<span class="saved-badge">● Conversa salva</span>' : ""}
           </div>
-          <span class="chevron">›</span>
+          <div class="chevron">›</div>
         `;
         card.addEventListener("click", () => openCategory(cat));
         scenarioList.appendChild(card);
@@ -1081,6 +1174,7 @@
       subScenarioList.innerHTML = "";
 
       cat.situations.forEach(sit => {
+        const saved = getSavedState(sit.id);
         const card = document.createElement("button");
         card.type = "button";
         card.className = "scenario-card";
@@ -1089,32 +1183,54 @@
           <div class="scenario-info">
             <h3>${sit.title}</h3>
             <p>Você conversa com: ${sit.role}</p>
+            ${saved ? '<span class="saved-badge">● Continuar conversa salva</span>' : ""}
           </div>
-          <span class="chevron">›</span>
+          <div class="chevron">›</div>
         `;
-        card.addEventListener("click", () => startConversation(sit));
+        card.addEventListener("click", () => startConversation(sit, false));
         subScenarioList.appendChild(card);
       });
 
       showView(subView);
     }
 
-    function startConversation(sit) {
+    function startConversation(sit, forceReset = false) {
       currentSituation = sit;
-      stepIndex = 0;
-      chatHistory = [];
       chatMessages.innerHTML = "";
       hintsBox.classList.remove("show");
       document.getElementById("activeScenarioName").textContent = sit.title;
       document.getElementById("activeScenarioRole").textContent = sit.role;
       showView(chatView);
 
-      const first = sit.steps[0];
-      addAIMessage(first.ai, first.pt);
-      renderHints(first.hints);
+      if (forceReset) {
+        clearSavedState(sit.id);
+      }
+
+      const existing = !forceReset ? getSavedState(sit.id) : null;
+      if (existing && existing.messages && existing.messages.length > 0) {
+        stepIndex = existing.stepIndex || 0;
+        savedMessages = existing.messages;
+        currentHints = existing.hints || [];
+        savedMessages.forEach(m => {
+          if (m.sender === "ai") {
+            renderAIMessageDOM(m.en, m.pt, false);
+          } else {
+            renderUserMessageDOM(m.text, m.feedback);
+          }
+        });
+        renderHints(currentHints);
+        showToast("Conversa anterior restaurada");
+      } else {
+        stepIndex = 0;
+        savedMessages = [];
+        const first = sit.steps[0];
+        currentHints = first.hints;
+        addAIMessage(first.ai, first.pt);
+        renderHints(first.hints);
+      }
     }
 
-    function addAIMessage(enText, ptText) {
+    function renderAIMessageDOM(enText, ptText, autoSpeak = true) {
       const msgDiv = document.createElement("div");
       msgDiv.className = "msg ai";
       msgDiv.innerHTML = `
@@ -1134,10 +1250,16 @@
 
       chatMessages.appendChild(msgDiv);
       chatMessages.scrollTop = chatMessages.scrollHeight;
-      speakEnglish(enText);
+      if (autoSpeak) speakEnglish(enText);
     }
 
-    function addUserMessage(text, feedback = "") {
+    function addAIMessage(enText, ptText) {
+      renderAIMessageDOM(enText, ptText, true);
+      savedMessages.push({ sender: "ai", en: enText, pt: ptText });
+      saveCurrentState();
+    }
+
+    function renderUserMessageDOM(text, feedback = "") {
       const msgDiv = document.createElement("div");
       msgDiv.className = "msg user";
       msgDiv.innerHTML = `<div>${text}</div>`;
@@ -1152,13 +1274,22 @@
       return msgDiv;
     }
 
+    function addUserMessage(text, feedback = "") {
+      const msgObj = { sender: "user", text, feedback };
+      savedMessages.push(msgObj);
+      saveCurrentState();
+      return { dom: renderUserMessageDOM(text, feedback), record: msgObj };
+    }
+
     function renderHints(hints) {
+      currentHints = hints || [];
+      saveCurrentState();
       hintsBox.innerHTML = "";
-      if (!hints || hints.length === 0) {
+      if (currentHints.length === 0) {
         hintsBox.innerHTML = `<div style="font-size:12.5px; color:#92400e;">Responda naturalmente em inglês usando o microfone ou teclado.</div>`;
         return;
       }
-      hints.forEach(h => {
+      currentHints.forEach(h => {
         const chip = document.createElement("button");
         chip.type = "button";
         chip.className = "hint-chip";
@@ -1176,30 +1307,36 @@
       if (!cleanText) return;
 
       const apiKey = localStorage.getItem("falapro_gemini_key");
-      const userBubble = addUserMessage(cleanText);
+      const userEntry = addUserMessage(cleanText);
 
       if (apiKey) {
         voiceStatus.textContent = "Tutor IA analisando sua frase...";
         try {
           const reply = await askGeminiTutor(apiKey, cleanText);
           if (reply.tip) {
+            const tipHtml = `✨ <strong>Dica:</strong> ${reply.tip}`;
             const fb = document.createElement("div");
             fb.className = "feedback-badge";
-            fb.innerHTML = `✨ <strong>Dica:</strong> ${reply.tip}`;
-            userBubble.appendChild(fb);
+            fb.innerHTML = tipHtml;
+            userEntry.dom.appendChild(fb);
+            userEntry.record.feedback = tipHtml;
+            saveCurrentState();
           }
           addAIMessage(reply.reply_en, reply.reply_pt);
           renderHints(reply.suggestions || []);
         } catch (err) {
-          fallbackGuidedStep();
+          fallbackGuidedStep(userEntry);
         }
         voiceStatus.textContent = "Toque no microfone para falar";
       } else {
+        const fbHtml = `✅ Ótima resposta! Continue praticando.`;
         const fb = document.createElement("div");
         fb.className = "feedback-badge";
-        fb.innerHTML = `✅ Ótima resposta! Continue praticando.`;
-        userBubble.appendChild(fb);
-        setTimeout(fallbackGuidedStep, 600);
+        fb.innerHTML = fbHtml;
+        userEntry.dom.appendChild(fb);
+        userEntry.record.feedback = fbHtml;
+        saveCurrentState();
+        setTimeout(() => fallbackGuidedStep(), 600);
       }
     }
 
@@ -1219,10 +1356,16 @@
     }
 
     async function askGeminiTutor(apiKey, userMessage) {
-      chatHistory.push({ role: "user", text: userMessage });
+      const historyContext = savedMessages
+        .slice(-6)
+        .map(m => `${m.sender === "ai" ? "Tutor" : "Student"}: ${m.en || m.text}`)
+        .join("\n");
+
       const prompt = `You are a friendly English conversation tutor helping a Brazilian speaker practice real-life English.
 Scenario: ${currentSituation.title} (${currentSituation.context}).
-User just said: "${userMessage}".
+Recent conversation:
+${historyContext}
+Student just said: "${userMessage}".
 Respond ONLY in valid JSON with this exact format:
 {
   "tip": "Short friendly grammar/naturalness tip in Portuguese (or 'Perfeito! Frase muito natural.' if correct)",
@@ -1234,7 +1377,7 @@ Respond ONLY in valid JSON with this exact format:
   ]
 }`;
 
-      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`, {
+      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${apiKey}`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -1257,14 +1400,22 @@ Respond ONLY in valid JSON with this exact format:
       });
     });
 
-    document.getElementById("backToHomeBtn").addEventListener("click", () => showView(homeView));
+    document.getElementById("backToHomeBtn").addEventListener("click", () => {
+      renderHome();
+      showView(homeView);
+    });
+
     document.getElementById("backToSubBtn").addEventListener("click", () => {
       window.speechSynthesis.cancel();
-      showView(subView);
+      if (currentCategory) openCategory(currentCategory);
+      else showView(homeView);
     });
 
     document.getElementById("restartChatBtn").addEventListener("click", () => {
-      if (currentSituation) startConversation(currentSituation);
+      if (currentSituation) {
+        startConversation(currentSituation, true);
+        showToast("Conversa reiniciada");
+      }
     });
 
     document.getElementById("toggleHintsBtn").addEventListener("click", () => {
@@ -1306,6 +1457,22 @@ Respond ONLY in valid JSON with this exact format:
       }
     });
 
+    document.getElementById("shareAppBtn").addEventListener("click", async () => {
+      const shareData = {
+        title: "FalaPro AI — Pratique Inglês",
+        text: "Pratique conversação em inglês para o trabalho e dia a dia com voz e IA gratuita:",
+        url: window.location.href
+      };
+      if (navigator.share) {
+        try {
+          await navigator.share(shareData);
+        } catch (e) {}
+      } else if (navigator.clipboard) {
+        await navigator.clipboard.writeText(window.location.href);
+        showToast("Link copiado para compartilhar!");
+      }
+    });
+
     const settingsModal = document.getElementById("settingsModal");
     const geminiKeyInput = document.getElementById("geminiKeyInput");
 
@@ -1334,6 +1501,7 @@ Respond ONLY in valid JSON with this exact format:
       }
       updateAIModeLabel();
       settingsModal.classList.remove("open");
+      showToast("Configuração salva!");
     });
 
     updateAIModeLabel();
